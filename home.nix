@@ -32,6 +32,13 @@ in
     "${config.home.homeDirectory}/.aspire/bin"
     # Claude Code's native installer (claude.ai/install.sh) puts it here and
     # it updates itself, so it is deliberately not a Homebrew cask.
+    # Ordering decision: this whole list sits ahead of ~/.nix-profile/bin, so
+    # anything in ~/.local/bin wins over a home.packages tool of the same name
+    # (ripgrep, fd, fzf, jq, lazygit, neovim, node). home.sessionPath composes
+    # as one block, so ~/.local/bin cannot be moved behind the Nix paths
+    # without also splitting this list. That is accepted because the directory
+    # is written by third-party installers, not by this config. No name
+    # collides today. Check `ls ~/.local/bin` after installing a CLI there.
     "${config.home.homeDirectory}/.local/bin"
   ];
 
