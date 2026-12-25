@@ -47,7 +47,14 @@
     "writing-beats": "off",
     "writing-fragments": "off",
     "writing-shape": "off",
-    "review": "off"
+    "review": "off",
+    "basin": "off",
+    "cloudflare": "off",
+    "cloudflare-one": "off",
+    "gateway-workers": "off",
+    "k2": "off",
+    "workers-profiling": "off",
+    "invariant-testing": "off"
   },
   "hooks": {
     "SessionStart": [
@@ -71,6 +78,26 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "lavish-axi",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f '/Users/mohamoudibrahim/.claude/skills/impeccable/scripts/impeccable' ] || '/Users/mohamoudibrahim/.claude/skills/impeccable/scripts/impeccable' hook",
+            "timeout": 5,
+            "statusMessage": "Preparing build session"
+          }
+        ]
       }
     ],
     "PostToolUse": [
@@ -86,6 +113,29 @@
             "timeout": 30
           }
         ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f '/Users/mohamoudibrahim/.claude/skills/impeccable/scripts/impeccable' ] || '/Users/mohamoudibrahim/.claude/skills/impeccable/scripts/impeccable' hook",
+            "timeout": 5,
+            "statusMessage": "Checking UI changes"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f '/Users/mohamoudibrahim/.claude/skills/impeccable/scripts/impeccable' ] || '/Users/mohamoudibrahim/.claude/skills/impeccable/scripts/impeccable' hook",
+            "timeout": 30,
+            "statusMessage": "Design deep pass"
+          }
+        ]
       }
     ]
   },
@@ -97,15 +147,22 @@
     "show-me@skills": true,
     "devprocess-skills@devprocess": true,
     "csharp-lsp@claude-plugins-official": true,
-    "figma@claude-plugins-official": true,
+    "figma@claude-plugins-official": false,
     "data@synced": false,
-    "pstack@cursor-plugins": true
+    "pstack@cursor-plugins": true,
+    "mattpocock-skills@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "cursor-plugins": {
       "source": {
         "source": "github",
         "repo": "cursor/plugins"
+      }
+    },
+    "intent": {
+      "source": {
+        "source": "github",
+        "repo": "ghaida/intent"
       }
     }
   },
@@ -115,10 +172,15 @@
     },
     "claude-opus-5-5": {
       "effortLevel": "medium",
-      "autoCompactWindow": 300000
+      "autoCompactWindow": "auto"
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": "auto"
     }
   },
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
-  "theme": "auto"
+  "theme": "auto",
+  "agentPushNotifEnabled": true,
+  "description": "Impeccable design detector: immediate-tier checks after Edit/Write on UI files, full-rule deep pass on Stop."
 }
